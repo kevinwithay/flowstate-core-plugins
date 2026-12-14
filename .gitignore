@@ -1,0 +1,6 @@
+build/
+cmake-build-*/
+JUCE/
+.DS_Store
+__pycache__/
+*.pyc
