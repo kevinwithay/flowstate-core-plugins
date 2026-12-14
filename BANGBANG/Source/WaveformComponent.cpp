@@ -149,7 +149,7 @@ void TransientMeter::paint (juce::Graphics& g)
     {
         const float safeOver = juce::jmin (over, fill);
 
-        g.setColour (juce::Colour (0xff58c3be));
+        g.setColour (juce::Colour (0xffbef23c));
         g.fillRoundedRectangle (juce::Rectangle<float> (area.getX(), area.getY(),
                                                         safeOver, area.getHeight()), 4.0f);
 

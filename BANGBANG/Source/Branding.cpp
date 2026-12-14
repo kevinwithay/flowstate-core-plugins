@@ -36,23 +36,29 @@ void drawMark (juce::Graphics& g, juce::Rectangle<float> area, juce::Colour mark
     p.lineTo (X (40.0f),  Y (500.0f));
     p.closeSubPath();
 
-    // five waveform bars, knocked out as holes
-    const struct { float x, h; } bars[] = {
-        { 237.80f, 165.60f },
-        { 352.80f, 349.60f },
-        { 467.80f, 570.40f },
-        { 582.80f, 349.60f },
-        { 697.80f, 165.60f }
+    // BANGBANG's glyph: an impact — a solid centre and two arcs leaving it.
+    p.addEllipse (X (500.0f - 96.0f), Y (500.0f - 96.0f), L (192.0f), L (192.0f));
+
+    auto addBand = [&] (float a0, float a1)
+    {
+        juce::Path band;
+        band.addCentredArc (X (500.0f), Y (500.0f), L (269.0f), L (269.0f), 0.0f, a0, a1, true);
+        band.addCentredArc (X (500.0f), Y (500.0f), L (211.0f), L (211.0f), 0.0f, a0, a1, false);
+        band.closeSubPath();
+        p.addPath (band);
     };
 
-    for (const auto& b : bars)
-        p.addRoundedRectangle (X (b.x), Y (500.0f - b.h * 0.5f),
-                               L (64.40f), L (b.h), L (32.20f));
+    addBand (juce::MathConstants<float>::pi * 1.25f,  // 225° -> 315°, the left arc
+             juce::MathConstants<float>::pi * 1.75f);
+    addBand (juce::MathConstants<float>::pi * 0.25f,  // 45° -> 135°, the right arc
+             juce::MathConstants<float>::pi * 0.75f);
 
     p.setUsingNonZeroWinding (false);
 
     g.setColour (markColour);
     g.fillPath (p);
 }
+
+
 
 } // namespace bangbang::brand

@@ -23,17 +23,19 @@ INK = (5, 9, 10)           # #05090A
 ACID = (190, 242, 60)      # #BEF23C
 BONE = (230, 239, 236)     # #E6EFEC
 
-# The mark's own geometry, in its 1000 x 1000 space
+# The mark's own geometry, in its 1000 x 1000 space: (x, height, corner radius).
+# SNIPSNIP's mark clips the three inner peaks flat at a common ceiling.
 BARS = [
-    (237.80, 165.60),
-    (352.80, 349.60),
-    (467.80, 570.40),
-    (582.80, 349.60),
-    (697.80, 165.60),
+    (244.00, 140.00, 26.00),
+    (359.00, 600.00, 4.00),
+    (474.00, 600.00, 4.00),
+    (589.00, 600.00, 4.00),
+    (704.00, 140.00, 26.00),
 ]
+BAR_WIDTH = 52.0
 
 
-def draw_mark(img, cx, cy, size):
+def draw_mark(img, cx, cy, size, glyph="wave"):
     d = ImageDraw.Draw(img)
     half = size / 2.0
     d.polygon([(cx, cy - half), (cx + half, cy), (cx, cy + half), (cx - half, cy)], fill=ACID)
@@ -41,12 +43,28 @@ def draw_mark(img, cx, cy, size):
     scale = size / 1000.0
     left = cx - half
     top = cy - half
-    for x, h in BARS:
-        w = 64.4 * scale
+
+    if glyph == "squeeze":
+        # a bar being compressed at the waist
+        pts = [(455, 250), (545, 250), (507, 500), (545, 750), (455, 750), (493, 500)]
+        d.polygon([(cx + (x - 500) * scale, cy + (y - 500) * scale) for x, y in pts], fill=FIELD)
+        return
+
+    if glyph == "impact":
+        r = 96.0 * scale
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=FIELD)
+        stroke = max(1, round(58.0 * scale))
+        for a0, a1 in ((135, 225), (-45, 45)):
+            rr = 240.0 * scale
+            d.arc([cx - rr, cy - rr, cx + rr, cy + rr], a0, a1, fill=FIELD, width=stroke)
+        return
+
+    for x, h, rr in BARS:
+        w = BAR_WIDTH * scale
         hh = h * scale
         x0 = left + x * scale
         y0 = top + (500.0 - h / 2.0) * scale
-        d.rounded_rectangle([x0, y0, x0 + w, y0 + hh], radius=w / 2.0, fill=FIELD)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + hh], radius=rr * scale, fill=FIELD)
 
 
 def fit_font(path, text, max_width, max_height):
@@ -68,6 +86,8 @@ def main():
     ap.add_argument("out", help="output PNG path")
     ap.add_argument("--size", type=int, default=1024)
     ap.add_argument("--font", default=None, help="Archivo Black TTF")
+    ap.add_argument("--mark", default="wave", choices=["wave", "impact", "squeeze"],
+                    help="wave = SNIPSNIP, impact = BANGBANG, squeeze = SQUISH")
     args = ap.parse_args()
 
     hier = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,7 +108,7 @@ def main():
 
     # mark occupies the upper 62%, name the lower band
     mark_size = S * 0.46
-    draw_mark(img, S / 2.0, S * 0.38, mark_size)
+    draw_mark(img, S / 2.0, S * 0.38, mark_size, args.mark)
 
     name = args.name.upper()
     font = fit_font(args.font, name, S * 0.78, S * 0.13)

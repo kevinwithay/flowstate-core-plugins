@@ -108,8 +108,7 @@ void BangBangAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
 
     transientScore.store (maxScore, std::memory_order_relaxed);
 
-    // Publish the hits for the editor. (HitDeck detected these but never sent
-    // them to the display ring, so the waveform markers never appeared.)
+    // Publish the hits for the editor.
     for (int hh = 0; hh < numHits; ++hh)
         hitRing.push ({ pos + hits[hh].offset, hits[hh].velocity });
 

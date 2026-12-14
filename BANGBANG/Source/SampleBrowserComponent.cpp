@@ -62,7 +62,7 @@ public:
     {
         const bool current = owner.isCurrentFile (file);
 
-        g.setColour (current           ? juce::Colour (0xff58c3be)
+        g.setColour (current           ? juce::Colour (0xffbef23c)
                      : isSelected()    ? juce::Colours::white
                                        : juce::Colour (0xffe6efec));
         g.setFont (juce::Font (juce::FontOptions (13.0f)));

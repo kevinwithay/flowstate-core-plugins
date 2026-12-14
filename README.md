@@ -7,7 +7,7 @@ installers and releases.
 ```
 flowstate-core-plugins/
 ├── SNIPSNIP/   mastering peak cutter — clip / limit / hybrid
-├── BANGBANG/   transient drum trigger (formerly HitDeck)
+├── BANGBANG/   transient drum trigger
 └── Tools/      make_plugin_icon.py — house icon generator
 ```
 
@@ -16,20 +16,21 @@ Flowstate Core house identity: ink/panel field, petrol cyan UI accent, the acid 
 as the mark, signal red reserved for clipping. Brand reference lives in the brain repo
 (`Flowstate Core/Brand`).
 
-| | SNIPSNIP | BANGBANG |
-|---|---|---|
-| AU | `FlSt / Snip` | `FlSt / BngB` |
-| Bundle ID | `com.flowstatedotcore.snipsnip` | `com.flowstatedotcore.bangbang` |
-| Version | 1.0.0 | 0.1.0 |
+| | SNIPSNIP | BANGBANG | SQUISH |
+|---|---|---|---|
+| AU | `FlSt / Snip` | `FlSt / BngB` | `FlSt / Sqsh` |
+| Bundle ID | `com.flowstatedotcore.snipsnip` | `com.flowstatedotcore.bangbang` | `com.flowstatedotcore.squish` |
+| Version | 1.0.0 | 0.1.0 | 1.0.0 |
 
 ## Build
 
-JUCE is not vendored. The CMakeLists takes a local `JUCE/` folder if present, otherwise walks up
-the tree and reuses a sibling `stressor/JUCE`, or accepts `-DJUCE_PATH=/path/to/JUCE`.
+JUCE is not vendored. Clone it into `JUCE/` at the repo root (gitignored), or pass
+`-DJUCE_PATH=/path/to/JUCE`.
 
 ```sh
 cd SNIPSNIP && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 8
 cd BANGBANG && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 8
+cd SQUISH   && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 8
 ```
 
 Each project ships:

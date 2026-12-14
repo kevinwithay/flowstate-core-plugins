@@ -1,6 +1,6 @@
 # BANGBANG
 
-Flowstate Core's transient drum trigger. Replaces **HitDeck**.
+Flowstate Core's transient drum trigger.
 
 It listens to the track it is on, detects drum hits from the input envelope, and fires a
 sample on every hit — turning a boring recorded kick/snare/tom track into a sampled kit,
@@ -44,7 +44,7 @@ cmake --build build -j 10
 ./scripts/install_mac.sh
 ```
 
-Copies the AU and VST3 into `~/Library/Audio/Plug-Ins/`, removes the old HitDeck bundles, and
+Copies the AU and VST3 into `~/Library/Audio/Plug-Ins/`, removes any previous install of the trigger, and
 runs `auval`. Builds land in `build/BANGBANG_artefacts/Release/`.
 
 ## Verification
@@ -58,8 +58,9 @@ audible, and the editor renders. It also renders the faceplate to a PNG.
 
 ## Notes
 
-- `HitDeck` detected transients but never published them to the display ring, so the waveform hit
-  markers never appeared. BANGBANG pushes each hit (`samplePos`, `velocity`) as it is detected.
+- An earlier build detected transients but never published them to the display ring, so the
+  waveform hit markers never appeared. BANGBANG pushes each hit (`samplePos`, `velocity`) as it is
+  detected.
 - The waveform used to stretch whatever history it had across the full width and count from zero,
   so markers drifted or vanished when the editor opened mid-session. It now shares the processor's
   absolute sample clock and draws into a fixed 2 second window, right-aligned.

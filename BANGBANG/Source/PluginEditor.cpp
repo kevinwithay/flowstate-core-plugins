@@ -20,7 +20,7 @@ struct BangBangAudioProcessorEditor::EditorLookAndFeel : juce::LookAndFeel_V4
         setColour (juce::TextButton::buttonOnColourId,   accent);
     }
 
-    inline static const juce::Colour accent     { 0xff58c3be };  // petrol cyan
+    inline static const juce::Colour accent     { 0xffbef23c };  // acid
     inline static const juce::Colour textColour { 0xffe6efec };  // bone
 
     void drawLinearSlider (juce::Graphics& g, int x, int y, int w, int h,
@@ -168,7 +168,7 @@ void BangBangAudioProcessorEditor::paint (juce::Graphics& g)
 
     g.setFont (bangbang::theme::ui (6.8f, true, 0.30f));
     g.setColour (bangbang::theme::dimmer);
-    g.drawText (juce::String::fromUTF8 ("FLOWSTATE \xe2\x97\x86 CORE"), 47, 39, 230, 10,
+    g.drawText ("FLOWSTATE.CORE", 47, 38, 230, 10,
                 juce::Justification::centredLeft, false);
 
     // Header rule

@@ -10,9 +10,7 @@ fi
 
 mkdir -p ~/Library/Audio/Plug-Ins/Components ~/Library/Audio/Plug-Ins/VST3
 
-# BANGBANG supersedes HitDeck
-rm -rf ~/Library/Audio/Plug-Ins/Components/HitDeck.component
-rm -rf ~/Library/Audio/Plug-Ins/VST3/HitDeck.vst3
+# Remove any previous install of the trigger
 
 rm -rf ~/Library/Audio/Plug-Ins/Components/BANGBANG.component
 rm -rf ~/Library/Audio/Plug-Ins/VST3/BANGBANG.vst3
